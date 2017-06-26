@@ -37,12 +37,12 @@ public:
    * default constructor.
    * @param name the name of the trace object
    */
-  Trace(const std::string& name);
+  explicit Trace(const std::string& name);
   /**
    * default constructor.
    * @param name the name of the trace object
    */
-  Trace(const char* name);
+  explicit Trace(const char* name);
   /**
    * destructor.
    */
