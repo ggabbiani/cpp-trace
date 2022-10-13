@@ -53,7 +53,7 @@ MAX=1
 POSITIONALS=""
 VERBOSE="0"
 DRYRUN="0"
-INCREMENT="PATCH"
+INCREMENT=""
 while (( "$#" )); do
   case "$1" in
     '-?'|-h|--help)
