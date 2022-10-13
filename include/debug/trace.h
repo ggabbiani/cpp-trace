@@ -1,123 +1,110 @@
-/***************************************************************************
-                          trace.h  -  description
-                             -------------------
-    begin                : Wed Aug 15 2001
-    copyright            : (C) 2001,2014 by Giampiero Gabbiani
-    email                : giampiero@gabbiani.org
- ***************************************************************************/
+#pragma once
 
-/***************************************************************************
- *                                                                         *
- *   This program is free software; you can redistribute it and/or modify  *
- *   it under the terms of the GNU General Public License as published by  *
- *   the Free Software Foundation; either version 2 of the License, or     *
- *   (at your option) any later version.                                   *
- *                                                                         *
- ***************************************************************************/
+/*
+ * C++ tracing facility library.
+ *
+ * Copyright © 2001-2022 Giampiero Gabbiani (giampiero@gabbiani.org)
+ *
+ * This file is part of the 'Cpp Trace library' (CPPTRACE) project.
+ *
+ * CPPTRACE is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * CPPTRACE is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with CPPTRACE.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
-#ifndef TRACE_H
-#define TRACE_H
+#include <termcolor/termcolor.hpp>
 
-#include <iostream>
 #include <sstream>
+#include <stack>
 
 namespace debug {
 
-/** Simple trace facility class. Based on constructor/destructor C++ concept,
-  * the Trace objects allow easy indentation of tracing messages.
-  * @author Giampiero Gabbiani
-  */
+extern std::string repeat(std::string str, const size_t n);
+
+inline std::string operator * (std::string str, size_t n) {
+  return repeat(std::move(str), n);
+}
+
+/**
+ * Simple trace facility class based on RAII.
+ */
 class Trace {
-template <class T>
-friend Trace& operator << (Trace&,const T&);
-template <class T>
-friend Trace& operator << (Trace&,T&&);
+  template <class T>
+  friend Trace& operator << (Trace&, const T&);
+
 public:
-  /**
-   * default constructor.
-   * @param name the name of the trace object
-   */
   explicit Trace(const std::string& name);
-  /**
-   * default constructor.
-   * @param name the name of the trace object
-   */
-  explicit Trace(const char* name);
-  /**
-   * destructor.
-   */
+  explicit Trace(const char* name) : Trace(std::string(name)) {}
   ~Trace();
-  /**
-   * when true, time stamp is enqueued to the trace output.
-   */
-  static bool ts;
-  /**
-   * when true, pid is prefixed to every trace output.
-   */
-  static bool pid;
-  /**
-   * trace output stream.
-   */
-  static std::ostream* out;
-public:
   /** trace applicator */
-  Trace& operator << (Trace& (*pf)(Trace&)) { return pf(*this); }
-  /** flush buffer to the current output stream.*/
-  void flush();
-  /**
-   * enqueue a flush request on the current trace message.
-   */
-  static Trace& end(Trace& trace);
+  Trace& operator << (Trace& (*f)(Trace&)) {return f(*this);}
+
 private:
-  /** output stream buffer */
-  std::stringstream buffer;
-  /** prepare the message header in the buffer according to the attribute state */
-  void initBuffer();
-  /** global indentation counter */
-  static int indent;
-  /** the name of the trace */
-  const std::string name;
-  /** @return current time stamp string */
-  std::string timeStamp();
+  void right() const;
+  void left() const;
+
+  std::string open() const;
+  std::string close() const;
+
+  const std::string               _name;
+
+  static std::string              _prefix;
+  static std::string              _level;
+  static std::stack<std::string>  _stack;
+  static int                      _n;
+
+  static const std::string _color[];
+  static const std::string _reset;
+  static const std::string _bar;
 };
 
 /**
-  * enqueue a value on the current trace message.
-  */
+ * enqueue a value on the current trace message.
+ */
 template <class T>
-Trace& operator << (Trace& tracer,const T& value) {
-  tracer.initBuffer();
-  tracer.buffer<<value;
+Trace& operator << (Trace& tracer, const T& value) {
+  std::cout << Trace::_prefix << "  " << value << std::endl;
   return tracer;
 }
 
-template <class T>
-Trace& operator << (Trace& tracer,T&& value) {
-  tracer.initBuffer();
-  tracer.buffer<<value;
-  return tracer;
+namespace details {
+
+template<typename ...Args>
+std::string arguments(Args&&... values) {
+  std::ostringstream out;
+  std::string delim = "";
+  // [fold expression(since C++17)](https://en.cppreference.com/w/cpp/language/fold)
+  (..., (out << delim << values, delim = " "));
+  return out.str();
 }
 
-}
+} // namespace details
 
-#ifdef DOTRACE
-  /** new trace object function named */
-  #define TR_FUNC debug::Trace __trace__(__PRETTY_FUNCTION__)
-  /** a new trace named by parameter
-   * @param name the name of the trace object
-   */
-  #define TR_NEW(name) debug::Trace __trace__(name)
-  /** enqueue a message to the current trace object
-   * @param p the message constituited by one or more parameters concatenated through the << operator
-   */
-  #define TR_MSG(p) __trace__<<p<<debug::Trace::end
-  /** trace object signaling a NOT IMPLEMENTED function */
-  #define TR_NOIMP debug::Trace __trace__(std::string(__PRETTY_FUNCTION__)+" NOT IMPLEMENTED YET")
+}  // namespace debug
+
+#ifndef NDEBUG
+/** new trace object function named */
+#define TR_FUNC debug::Trace __trace__(__PRETTY_FUNCTION__)
+/** a new trace named by parameter
+ * @param name the name of the trace object
+ */
+#define TR_NEW(name) debug::Trace __trace__(name)
+/** enqueue a message to the current trace object
+ * @param p the message constituited by one or more parameters concatenated through the << operator
+ */
+#define TR_MSG(...) __trace__ << debug::details::arguments(__VA_ARGS__)
+/** trace object signaling a NOT IMPLEMENTED function */
 #else
-  #define TR_FUNC
-  #define TR_NEW(name)
-  #define TR_MSG(p)
-  #define TR_NOIMP
-#endif
-
+#define TR_FUNC
+#define TR_NEW(name)
+#define TR_MSG(...)
 #endif
