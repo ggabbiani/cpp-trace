@@ -19,13 +19,17 @@ include(CTest)
 ###############################################################################
 # the library
 
-find_package(termcolor REQUIRED)
+find_package(termcolor QUIET)
 cmake_print_variables(termcolor_FOUND)
 
 add_library(trace STATIC
   src/trace.cpp
 )
 target_include_directories(trace BEFORE PUBLIC include)
+if (NOT termcolor_FOUND)
+  message(STATUS "Termcolor not found: using built-in")
+  target_include_directories(trace BEFORE PUBLIC 3rd-party)
+endif()
 
 if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
