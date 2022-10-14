@@ -3,6 +3,36 @@
 [35m│ [00m  hello
 [35m│ [00m[34m┌ [00m+nested block
 [35m│ [00m[34m│ [00m  Message from inside a nested block of instructions
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 0
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 1
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 2
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 3
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 4
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 5
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 6
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 7
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 8
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
+[35m│ [00m[34m│ [00m[33m┌ [00m+for block
+[35m│ [00m[34m│ [00m[33m│ [00m  Iteration 9
+[35m│ [00m[34m│ [00m[33m└ [00m-for block
 [35m│ [00m[34m└ [00m-nested block
 [35m│ [00m  This is π: 3.14
 [35m│ [00m[34m┌ [00m+void nested_1(const char*)

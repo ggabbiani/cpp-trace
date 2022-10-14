@@ -36,6 +36,10 @@ int main(int argc, const char *argv[]) {
   {
     TR_NEW("nested block");
     TR_MSG("Message from inside a nested block of instructions");
+    for(auto i=0;i<10;++i) {
+      TR_NEW("for block");
+      TR_MSG("Iteration",i);
+    }
   }
   TR_MSG("This is π:", pi);
   nested_1("test string");
