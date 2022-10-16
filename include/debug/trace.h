@@ -38,71 +38,56 @@ inline std::string operator * (std::string str, size_t n) {
  * Simple trace facility class based on RAII.
  */
 class Trace {
-  template <class T>
-  friend Trace& operator << (Trace&, const T&);
+  using String  = std::string;
+  using Stack   = std::stack<String>;
 
 public:
-  explicit Trace(const std::string& name);
-  explicit Trace(const char* name) : Trace(std::string(name)) {}
+  explicit Trace(const String& name);
+  explicit Trace(const char* name) : Trace(String(name)) {}
   ~Trace();
-  /** trace applicator */
-  Trace& operator << (Trace& (*f)(Trace&)) {return f(*this);}
+
+  static const String &prefix() {return _prefix;}
 
 private:
   void right() const;
   void left() const;
 
-  std::string open() const;
-  std::string close() const;
+  String open() const;
+  String close() const;
 
-  const std::string               _name;
+  const String        _name;
 
-  static std::string              _prefix;
-  static std::string              _level;
-  static std::stack<std::string>  _stack;
-  static int                      _n;
+  static String       _prefix;
+  static String       _level;
+  static Stack        _stack;
+  static int          _n;
 
-  static const std::string _color[];
-  static const std::string _reset;
-  static const std::string _bar;
+  static const String _color[];
+  static const String _reset;
+  static const String _bar;
 };
-
-/**
- * enqueue a value on the current trace message.
- */
-template <class T>
-Trace& operator << (Trace& tracer, const T& value) {
-  std::cout << Trace::_prefix << "  " << value << std::endl;
-  return tracer;
-}
 
 namespace details {
 
 template<typename ...Args>
-std::string arguments(Args&&... values) {
-  std::ostringstream out;
+std::ostream& arguments(Args&&... args) {
   std::string delim = "";
   // [fold expression(since C++17)](https://en.cppreference.com/w/cpp/language/fold)
-  (..., (out << delim << values, delim = " "));
-  return out.str();
+  (std::cout << Trace::prefix() << "  ", ... , (std::cout << delim << args, delim = " "));
+  return std::cout << std::endl;
 }
 
 } // namespace details
 
 }  // namespace debug
 
-#ifndef NDEBUG
+#if !defined NDEBUG && !defined NTRACE
 /** new trace object function named */
 #define TR_FUNC debug::Trace __trace__(__PRETTY_FUNCTION__)
-/** a new trace named by parameter
- * @param name the name of the trace object
- */
+/** new trace named by parameter */
 #define TR_NEW(name) debug::Trace __trace__(name)
-/** enqueue a message to the current trace object
- * @param p the message constituited by one or more parameters concatenated through the << operator
- */
-#define TR_MSG(...) __trace__ << debug::details::arguments(__VA_ARGS__)
-/** trace object signaling a NOT IMPLEMENTED function */
+/** trace a multi-arg message */
+#define TR_MSG(...) debug::details::arguments(__VA_ARGS__)
 #else
 #define TR_FUNC
 #define TR_NEW(name)
