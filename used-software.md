@@ -1,6 +1,6 @@
-# 3rd party software
+# Used software list
 
-The following software is used by cpp-trace and included in the build process through CMake's FetchContent module.
+The following software is used by cpp-trace and included via CMake FetchContent.
 
 ## Software list and related licenses
 
