@@ -37,7 +37,7 @@ add_library(trace STATIC
   src/trace.cpp
 )
 target_include_directories(trace BEFORE PUBLIC include)
-target_link_libraries(termcolor)
+target_link_libraries(trace termcolor)
 
 if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
