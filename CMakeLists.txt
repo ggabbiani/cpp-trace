@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.22.2 FATAL_ERROR)
 
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+# list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+# set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake;${CMAKE_MODULE_PATH}")
 
 include(CMakePrintHelpers)
-include(GitUtils)
+include(FetchContent)
+include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/GitUtils.cmake)
 
 git_branch_version()
 git_repo_name()
@@ -18,6 +20,15 @@ include(CTest)
 
 ###############################################################################
 # the library
+###############################################################################
+
+FetchContent_Declare(
+  termcolor
+  GIT_REPOSITORY https://github.com/ikalnytskyi/termcolor.git
+  GIT_TAG        b3cb0f365f8435588df7a6b12a82b2ac5fc1fe95 # v2.1.0
+)
+
+FetchContent_MakeAvailable(termcolor)
 
 find_package(termcolor QUIET)
 cmake_print_variables(termcolor_FOUND)
@@ -26,10 +37,7 @@ add_library(trace STATIC
   src/trace.cpp
 )
 target_include_directories(trace BEFORE PUBLIC include)
-if (NOT termcolor_FOUND)
-  message(STATUS "Termcolor not found: using built-in")
-  target_include_directories(trace BEFORE PUBLIC 3rd-party)
-endif()
+target_link_libraries(termcolor)
 
 if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
