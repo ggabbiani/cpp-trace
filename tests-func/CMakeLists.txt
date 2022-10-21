@@ -9,15 +9,24 @@ add_executable(test.bin test.cpp)
 target_link_libraries(test.bin trace)
 
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-  set(DESIRED_RESULT ${CMAKE_CURRENT_SOURCE_DIR}/desired-result.txt)
+  if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")      # using Clang
+    set(DESIRED_RESULT ${CMAKE_CURRENT_SOURCE_DIR}/desired-result-clang.txt)
+  elseif (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")   # using GCC
+    set(DESIRED_RESULT ${CMAKE_CURRENT_SOURCE_DIR}/desired-result-gcc.txt)
+  elseif (CMAKE_CXX_COMPILER_ID STREQUAL "Intel") # using Intel C++
+  elseif (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")  # using Visual Studio C++
+  endif()
 else()
   set(DESIRED_RESULT ${CMAKE_CURRENT_SOURCE_DIR}/dummy-result.txt)
 endif()
 set(TEST_RESULT ${CMAKE_CURRENT_BINARY_DIR}/test-result.txt)
 set(TEST_BIN ${CMAKE_CURRENT_BINARY_DIR}/test.bin)
-configure_file(testdiff.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake @ONLY)
-
-add_test(
-  NAME test
-  COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake --verbose
-)
+if (DEFINED DESIRED_RESULT)
+  configure_file(testdiff.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake @ONLY)
+  add_test(
+    NAME test
+    COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake --verbose
+  )
+else()
+  message(WARN "Tests skipped for ${CMAKE_CXX_COMPILER_ID}")
+endif()

@@ -74,7 +74,7 @@ template<typename ...Args>
 std::ostream& arguments(Args&&... args) {
   std::string delim = "";
   // [fold expression(since C++17)](https://en.cppreference.com/w/cpp/language/fold)
-  (std::cout << Trace::prefix() << "  ", ... , (std::cout << delim << args, delim = " "));
+  ((std::cout << Trace::prefix() << "  "), ... , (std::cout << delim << args, delim = " "));
   return std::cout << std::endl;
 }
 

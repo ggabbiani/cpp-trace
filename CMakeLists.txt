@@ -14,9 +14,15 @@ git_repo_name()
 project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 cmake_print_variables(PROJECT_NAME PROJECT_VERSION)
 
+include(CTest)
+
 option(OPTION_FUNC_TESTS      "Functional tests"              ON  )
 
-include(CTest)
+# fold expression support needs c++17
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+# disabling GNU extension make cmake use -std=c++17 and not -std=gnu++17
+set(CMAKE_CXX_EXTENSIONS OFF)
 
 ###############################################################################
 # the library
