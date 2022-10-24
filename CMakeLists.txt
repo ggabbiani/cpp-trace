@@ -36,8 +36,11 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(termcolor)
 
-find_package(termcolor QUIET)
-cmake_print_variables(termcolor_FOUND)
+find_package(Python3 3.10)
+cmake_print_variables(Python3_FOUND)
+if (NOT Python3_FOUND)
+  message(WARNING "Python3 version >= 3.10 required: no version bump possible")
+endif()
 
 add_library(trace STATIC
   src/trace.cpp

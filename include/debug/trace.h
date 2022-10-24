@@ -36,8 +36,8 @@ inline std::string operator * (std::string str, size_t n) {
 
 /**
  * Simple trace facility class based on RAII.
- * TODO: implement a runtime mechanism for trace disable
  */
+// TODO: implement a runtime mechanism for trace disable
 class Trace {
   using String  = std::string;
   using Stack   = std::stack<String>;
