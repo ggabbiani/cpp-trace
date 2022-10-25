@@ -13,7 +13,7 @@ def git_version_tag():
             subprocess.check_output(['git', 'describe', '--abbrev=0'], stderr=subprocess.STDOUT)
         ).strip('\'b\\n')[1:]
     except subprocess.CalledProcessError as exc_info:
-        raise Exception(str(exc_info.output))
+        raise RuntimeError(str(exc_info.output))
     return git_tag
 
 def git_branch():
@@ -22,7 +22,7 @@ def git_branch():
             subprocess.check_output(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], stderr=subprocess.STDOUT)
         ).strip('\'b\\n')
     except subprocess.CalledProcessError as exc_info:
-        raise Exception(str(exc_info.output))
+        raise RuntimeError(str(exc_info.output))
     return branch
 
 def bump_version(version, mode):
@@ -48,9 +48,10 @@ def bump_version(version, mode):
 def git_chk():
     out = str(subprocess.check_output(['git', 'status', '--porcelain'], stderr=subprocess.STDOUT))
     if out.count('\\n')>0:
-        raise RuntimeError('Unclear git status {0}'.format(out))
+        raise RuntimeError(f'Unclear git status {out}')
 
 signal.signal(signal.SIGINT, handler)
+
 parser = argparse.ArgumentParser(description='Bump version on remote git origin.')
 # switch
 parser.add_argument('-v', '--verbose',action='store_true', help='guess what ...')
@@ -60,37 +61,41 @@ parser.add_argument('-m', '--minor',  action='store_true', help='auto increment 
 parser.add_argument('-p', '--patch',  action='store_true', help='auto increment current patch release number', default=True)
 args = parser.parse_args()
 
-if args.major:
-    mode = "major"
-elif args.minor:
-    mode = "minor"
-else:
-    mode = "patch"
+try:
+    if args.major:
+        mode = "major"
+    elif args.minor:
+        mode = "minor"
+    else:
+        mode = "patch"
 
-VERSION_RE      = re.compile(r"^(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)$")
-PROJECT_VERSION = git_version_tag()
-BUMPED_VERSION  = bump_version(PROJECT_VERSION, mode)
-PROJECT_BRANCH  = git_branch()
-TAG             = 'v{0}'.format(BUMPED_VERSION)
-git_chk()
+    VERSION_RE      = re.compile(r"^(?P<major>\d+)\.(?P<minor>\d+)\.(?P<patch>\d+)$")
+    PROJECT_VERSION = git_version_tag()
+    BUMPED_VERSION  = bump_version(PROJECT_VERSION, mode)
+    PROJECT_BRANCH  = git_branch()
+    TAG             = 'v{0}'.format(BUMPED_VERSION)
+    git_chk()
 
-if args.verbose:
-    print("Mode                 :", mode)
-    print("Current version      :", PROJECT_VERSION)
-    print("New (bumped) version :", BUMPED_VERSION)
-    print("Current branch       :", PROJECT_BRANCH)
+    if args.verbose:
+        print("Mode                 :", mode)
+        print("Current version      :", PROJECT_VERSION)
+        print("New (bumped) version :", BUMPED_VERSION)
+        print("Current branch       :", PROJECT_BRANCH)
 
-print(
-'''
-this script is going to:
+    print(
+    '''
+    this script is going to:
 
-  * annotate local repo as {0};
-  * push updates and {0} annotation to remote repo
-'''
-.format(TAG)
-)
+    * annotate local repo as {0};
+    * push updates and {0} annotation to remote repo
+    '''
+    .format(TAG)
+    )
 
-input('press «RETURN» to continue or «CTRL-C» to exit')
+    input('press «RETURN» to continue or «CTRL-C» to exit')
 
-subprocess.run(['git', 'tag', '-m', 'Version {0} bumped'.format(BUMPED_VERSION), TAG, PROJECT_BRANCH], check=True)
-subprocess.run(['git', 'push', '--follow-tags'], check=True)
+    subprocess.run(['git', 'tag', '-m', 'Version {0} bumped'.format(BUMPED_VERSION), TAG, PROJECT_BRANCH], check=True)
+    subprocess.run(['git', 'push', '--follow-tags'], check=True)
+
+except RuntimeError as error:
+    print(error)
