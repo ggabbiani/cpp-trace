@@ -1,10 +1,13 @@
 cmake_minimum_required(VERSION 3.22.2 FATAL_ERROR)
 
-include(FetchContent)
-
 set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake-sdk/modules;${CMAKE_MODULE_PATH}")
+include(cdk)
+include(CMakePrintHelpers)
 
-cdk_setup(VARIABLE GIT WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
+cdk_setup(VARIABLE GIT WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+# cmake_print_variables(
+#   GIT_REPO_NAME
+# )
 project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 
 option(OPTION_FUNC_TESTS      "Functional tests"              OFF  )
@@ -12,7 +15,7 @@ option(OPTION_FUNC_TESTS      "Functional tests"              OFF  )
 if (OPTION_FUNC_TESTS)
   include(CTest)
 endif()
-include(CMakePrintHelpers)
+include(FetchContent)
 
 # fold expression support needs c++17
 set(CMAKE_CXX_STANDARD 17)
