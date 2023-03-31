@@ -1,21 +1,21 @@
 cmake_minimum_required(VERSION 3.22.2 FATAL_ERROR)
 
-# list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
-# set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake;${CMAKE_MODULE_PATH}")
+include(FetchContent)
+
+FetchContent_Declare(
+  cmake-utils
+  GIT_REPOSITORY https://ggabbiani@bitbucket.org/ggabbiani/cmake-sdk.git
+  # GIT_TAG        v1.1.0
+)
+FetchContent_MakeAvailable(cmake-utils)
+FetchContent_GetProperties(cmake-utils SOURCE_DIR cmake-utils_SOURCE)
+
+git_branch_version(VARIABLE GIT_BRANCH_VERSION WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}")
+git_repo_name()
+project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 
 include(CMakePrintHelpers)
-include(FetchContent)
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/GitUtils.cmake)
-
-git_branch_version()
-git_repo_name()
-# cmake_print_variables(GIT_BRANCH_VERSION GIT_REPO_NAME)
-
-project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
-cmake_print_variables(PROJECT_NAME PROJECT_VERSION)
-
 include(CTest)
-
 option(OPTION_FUNC_TESTS      "Functional tests"              ON  )
 
 # fold expression support needs c++17
@@ -27,7 +27,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 ###############################################################################
 # the library
 ###############################################################################
-
 FetchContent_Declare(
   termcolor
   GIT_REPOSITORY https://github.com/ikalnytskyi/termcolor.git
