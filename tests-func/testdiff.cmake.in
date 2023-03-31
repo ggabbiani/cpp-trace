@@ -4,7 +4,7 @@
 # attended one.
 ###############################################################################
 
-message("Executing @CMAKE_BUILD_TYPE@ test (attended @DESIRED_RESULT@)")
+message(STATUS "Executing @CMAKE_BUILD_TYPE@ test (with binary @TEST_BIN@ and attended @DESIRED_RESULT@)")
 execute_process(
   COMMAND @TEST_BIN@
   COMMAND @DIFF@ --new-file - @DESIRED_RESULT@
