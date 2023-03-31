@@ -14,8 +14,12 @@ git_branch_version(VARIABLE GIT_BRANCH_VERSION WORKING_DIRECTORY "${CMAKE_CURREN
 git_repo_name()
 project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 
+option(OPTION_FUNC_TESTS      "Functional tests"              OFF  )
+
+if (OPTION_FUNC_TESTS)
+  include(CTest)
+endif()
 include(CMakePrintHelpers)
-include(CTest)
 
 # fold expression support needs c++17
 set(CMAKE_CXX_STANDARD 17)
