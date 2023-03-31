@@ -16,7 +16,6 @@ project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 
 include(CMakePrintHelpers)
 include(CTest)
-option(OPTION_FUNC_TESTS      "Functional tests"              ON  )
 
 # fold expression support needs c++17
 set(CMAKE_CXX_STANDARD 17)
@@ -48,6 +47,6 @@ add_library(debug::trace ALIAS trace)
 target_include_directories(trace BEFORE PUBLIC include)
 target_link_libraries(trace termcolor)
 
-if (OPTION_FUNC_TESTS)
+if (BUILD_TESTING)
   add_subdirectory(tests-func)
 endif()
