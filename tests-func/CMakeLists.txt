@@ -27,7 +27,7 @@ endif()
 if (DEFINED DESIRED_RESULT)
   configure_file(testdiff.cmake.in ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake @ONLY)
   add_test(
-    NAME test
+    NAME ${PROJECT_NAME}-test
     COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake --verbose
   )
 else()
