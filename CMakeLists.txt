@@ -44,6 +44,7 @@ endif()
 add_library(trace STATIC
   src/trace.cpp
 )
+add_library(debug::trace ALIAS trace)
 target_include_directories(trace BEFORE PUBLIC include)
 target_link_libraries(trace termcolor)
 
