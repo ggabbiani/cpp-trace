@@ -8,10 +8,8 @@ project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 
 option(OPTION_FUNC_TESTS      "Functional tests"              OFF  )
 
-if (OPTION_FUNC_TESTS)
-  include(CTest)
-endif()
 include(CMakePrintHelpers)
+include(CTest)
 include(FetchContent)
 
 # fold expression support needs c++17
@@ -44,6 +42,6 @@ add_library(debug::trace ALIAS trace)
 target_include_directories(trace BEFORE PUBLIC include)
 target_link_libraries(trace termcolor)
 
-if (BUILD_TESTING)
+if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
 endif()
