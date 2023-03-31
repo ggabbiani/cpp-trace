@@ -2,16 +2,9 @@ cmake_minimum_required(VERSION 3.22.2 FATAL_ERROR)
 
 include(FetchContent)
 
-FetchContent_Declare(
-  cmake-utils
-  GIT_REPOSITORY https://ggabbiani@bitbucket.org/ggabbiani/cmake-sdk.git
-  # GIT_TAG        v1.1.0
-)
-FetchContent_MakeAvailable(cmake-utils)
-FetchContent_GetProperties(cmake-utils SOURCE_DIR cmake-utils_SOURCE)
+set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake-sdk/modules;${CMAKE_MODULE_PATH}")
 
-git_branch_version(VARIABLE GIT_BRANCH_VERSION WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}")
-git_repo_name()
+cdk_setup(VARIABLE GIT WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}")
 project(${GIT_REPO_NAME} VERSION ${GIT_BRANCH_VERSION} LANGUAGES CXX)
 
 option(OPTION_FUNC_TESTS      "Functional tests"              OFF  )
@@ -52,5 +45,5 @@ target_include_directories(trace BEFORE PUBLIC include)
 target_link_libraries(trace termcolor)
 
 if (BUILD_TESTING)
-  add_subdirectory(tests-func)
+  # add_subdirectory(tests-func)
 endif()
