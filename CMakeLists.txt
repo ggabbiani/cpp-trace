@@ -40,7 +40,7 @@ add_library(trace STATIC
 )
 add_library(debug::trace ALIAS trace)
 target_include_directories(trace BEFORE PUBLIC include)
-target_link_libraries(trace PRIVATE termcolor)
+target_link_libraries(trace PUBLIC termcolor)
 
 if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
