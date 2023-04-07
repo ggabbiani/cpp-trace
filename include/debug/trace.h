@@ -21,8 +21,7 @@
  * along with CPPTRACE.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-#include <termcolor/termcolor.hpp>
-
+#include <iostream>
 #include <sstream>
 #include <stack>
 

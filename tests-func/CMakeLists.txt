@@ -4,7 +4,7 @@ if (NOT DIFF)
 endif()
 
 add_executable(test.bin test.cpp)
-target_link_libraries(test.bin trace)
+target_link_libraries(test.bin trace termcolor)
 
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
   if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")      # using Clang
