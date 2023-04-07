@@ -44,4 +44,6 @@ target_link_libraries(trace PRIVATE termcolor)
 
 if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
+else()
+  message(STATUS "${PROJECT_NAME}: to enable tests build use: -DOPTION_FUNC_TESTS=True")
 endif()
