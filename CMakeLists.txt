@@ -30,7 +30,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(termcolor)
 
 find_package(Python3 3.10)
-cmake_print_variables(Python3_FOUND)
+# cmake_print_variables(Python3_FOUND)
 if (NOT Python3_FOUND)
   message(WARNING "Python3 version >= 3.10 required: no version bump possible")
 endif()
@@ -38,7 +38,7 @@ endif()
 add_library(trace STATIC
   src/trace.cpp
 )
-add_library(debug::trace ALIAS trace)
+add_library(cpp::trace ALIAS trace)
 target_include_directories(trace BEFORE PUBLIC include)
 target_link_libraries(trace PRIVATE termcolor)
 
