@@ -47,7 +47,7 @@ endif()
 add_library(${PROJECT_NAME} STATIC src/trace.cpp)
 add_library(cpp::trace ALIAS ${PROJECT_NAME})
 target_include_directories(${PROJECT_NAME} BEFORE PUBLIC include)
-target_link_libraries(${PROJECT_NAME} PRIVATE termcolor)
+# target_link_libraries(${PROJECT_NAME} PRIVATE termcolor)
 
 if (OPTION_FUNC_TESTS)
   add_subdirectory(tests-func)
