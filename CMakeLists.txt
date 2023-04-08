@@ -44,9 +44,18 @@ if (NOT Python3_FOUND)
   cdk_message(AUTHOR_WARNING "Python3 version >= 3.10 required: no version bump possible")
 endif()
 
+get_target_property(termcolor_incs termcolor INTERFACE_INCLUDE_DIRECTORIES)
+
+cmake_print_properties(TARGETS termcolor PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES
+)
+
 add_library(${PROJECT_NAME} STATIC src/trace.cpp)
 add_library(cpp::trace ALIAS ${PROJECT_NAME})
-target_include_directories(${PROJECT_NAME} BEFORE PUBLIC include)
+target_include_directories(${PROJECT_NAME} BEFORE
+  PUBLIC include
+  PRIVATE ${termcolor_incs}
+)
 # target_link_libraries(${PROJECT_NAME} PRIVATE termcolor)
 
 if (OPTION_FUNC_TESTS)
