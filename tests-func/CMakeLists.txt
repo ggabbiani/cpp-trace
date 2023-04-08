@@ -1,10 +1,10 @@
 find_program(DIFF NAMES diff REQUIRED)
 if (NOT DIFF)
-  message(FATAL_ERROR "diff program not found")
+  cdk_message(FATAL_ERROR "diff program not found")
 endif()
 
 add_executable(test.bin test.cpp)
-target_link_libraries(test.bin trace termcolor)
+target_link_libraries(test.bin ${PROJECT_NAME} termcolor)
 
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
   if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")      # using Clang
@@ -31,5 +31,5 @@ if (DEFINED DESIRED_RESULT)
     COMMAND ${CMAKE_COMMAND} -P ${CMAKE_CURRENT_BINARY_DIR}/testdiff.cmake --verbose
   )
 else()
-  message(WARN "Tests skipped for ${CMAKE_CXX_COMPILER_ID}")
+  cdk_message(WARNING "Tests skipped for ${CMAKE_CXX_COMPILER_ID}")
 endif()
