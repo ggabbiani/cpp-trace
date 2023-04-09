@@ -50,22 +50,12 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY  "${PROJECT_BINARY_DIR}/bin" )
 # installation is configured as per-user/single directory basis.
 # =============================================================================
 # For the CPack install (system-wide installation) see CMakeCPack.cmake.
-if (UNIX)
-  set(CMAKE_INSTALL_PREFIX "$ENV{HOME}/.local")
-elseif(WIN32)
+set_if(CMAKE_INSTALL_PREFIX
+  IF_UNIX "$ENV{HOME}/.local"
   # value from Windows environment variable must be converted into a
   # cmake-style path with forward-slashes (/).
-  file(TO_CMAKE_PATH "$ENV{LOCALAPPDATA}\\${CMAKE_PROJECT_NAME}" CMAKE_INSTALL_PREFIX)
-endif()
-if(WIN32 AND NOT CYGWIN)
-  set(DEF_INSTALL_CMAKEDIR CMake)
-else()
-  set(DEF_INSTALL_CMAKEDIR share/cmake/${PROJECT_NAME})
-endif()
-set(CMAKE_INSTALL_CMAKEDIR      "${DEF_INSTALL_CMAKEDIR}")
-set(CMAKE_INSTALL_FULL_CMAKEDIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_CMAKEDIR}")
-set(CMAKE_INSTALL_DATADIR       "${CMAKE_INSTALL_DATADIR}/${PROJECT_NAME}")
-set(CMAKE_INSTALL_FULL_DATADIR  "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_DATADIR}")
+  IF_WIN TO_CMAKE_PATH "$ENV{LOCALAPPDATA}\\${CMAKE_PROJECT_NAME}"
+)
 
 ###############################################################################
 # Report to user
