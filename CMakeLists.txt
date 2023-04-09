@@ -115,7 +115,6 @@ target_include_directories(${PROJECT_NAME}
   PUBLIC include
   PRIVATE $<TARGET_PROPERTY:termcolor::termcolor,INTERFACE_INCLUDE_DIRECTORIES>
 )
-get_target_property(__public_headers__ ${PROJECT_NAME} INTERFACE_SOURCES)
 set_target_properties(${PROJECT_NAME} PROPERTIES
   PUBLIC_HEADER "${PROJECT_SOURCE_DIR}/include/debug/trace.h"
 )
