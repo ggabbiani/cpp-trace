@@ -30,7 +30,7 @@ endif()
 # default build type set to 'Release'
 if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
-  message(STATUS "Build type set to ${CMAKE_BUILD_TYPE}")
+  cdk_message(STATUS "Build type set to ${CMAKE_BUILD_TYPE}")
 endif()
 
 ###############################################################################
@@ -58,19 +58,19 @@ set_if(CMAKE_INSTALL_PREFIX
 )
 
 ###############################################################################
-# Report to user
-file(TO_NATIVE_PATH "${CMAKE_INSTALL_PREFIX}" __native_cmake_install_prefix__)
-cdk_message(STATUS "install prefix '${__native_cmake_install_prefix__}'")
-list(APPEND CMAKE_MESSAGE_INDENT "   ")
-foreach(p LIB INCLUDE)
-  file(TO_NATIVE_PATH ${CMAKE_INSTALL_${p}DIR} _path )
-  string(LENGTH "${p}" _len)
-  math(EXPR _e 7-${_len})
-  string(REPEAT " " ${_e} _spaces)
-  message("${p}${_spaces}: ${_path}")
-  unset(_path)
-endforeach()
-list(POP_BACK CMAKE_MESSAGE_INDENT)
+# Report to user CMAKE_INSTALL_*
+cdk_report("install prefix '${CMAKE_INSTALL_PREFIX}'" "LIB;INCLUDE")
+# cdk_message(STATUS "install prefix '${CMAKE_INSTALL_PREFIX}'")
+# list(APPEND CMAKE_MESSAGE_INDENT "   ")
+# foreach(p LIB INCLUDE)
+#   file(TO_NATIVE_PATH ${CMAKE_INSTALL_${p}DIR} _path )
+#   string(LENGTH "${p}" _len)
+#   math(EXPR _e 7-${_len})
+#   string(REPEAT " " ${_e} _spaces)
+#   message("${p}${_spaces}: ${_path}")
+#   unset(_path)
+# endforeach()
+# list(POP_BACK CMAKE_MESSAGE_INDENT)
 
 ###############################################################################
 # pre-requirements
