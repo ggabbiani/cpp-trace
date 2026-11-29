@@ -78,7 +78,7 @@ cdk_report("install prefix '${CMAKE_INSTALL_PREFIX}'" "LIB;INCLUDE")
 FetchContent_Declare(
   termcolor
   GIT_REPOSITORY https://github.com/ikalnytskyi/termcolor.git
-  GIT_TAG        b3cb0f365f8435588df7a6b12a82b2ac5fc1fe95 # v2.1.0
+  GIT_TAG        89f20096bef51de347ec6f99345f65147359bd7c # v2.1.0 + 3 commits (CMake >= 3.5, GCC 13 fix)
 )
 
 # Solution to the wrong static lib dependency installation from:
